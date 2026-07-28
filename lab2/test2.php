@@ -30,7 +30,6 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Danh sách Menu hiển thị bằng foreach -->
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <?php foreach ($menus as $item) { ?>
