@@ -29,6 +29,6 @@ define("DATABASE, ")
 <?php
 $ten = "Trung";
 
-echo "xin chào $ten"<br>;
+echo "xin chào $ten<br>";
 echo 'xin chào $ten<br>';
 ?>
