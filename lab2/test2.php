@@ -34,15 +34,12 @@
     <!-- 1. THANH MENU (NAVBAR) -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-            <!-- Logo -->
             <a class="navbar-brand fw-bold" href="#">🛒 MyStore</a>
             
-            <!-- Nút thu gọn menu di động -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Menu chạy bằng foreach -->
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <?php foreach ($menus as $item) { ?>
@@ -74,11 +71,9 @@
             <?php foreach ($products as $p) { ?>
                 <div class="col-md-3 mb-4">
                     <div class="card h-100">
-                        <!-- Thẻ img dùng onerror để phòng trường hợp chưa có file ảnh thật -->
                         <img src="<?php echo $p['image']; ?>" class="card-img-top" alt="Sản phẩm" onerror="this.src='https://via.placeholder.com/200'">
                         <div class="card-body text-center d-flex flex-column">
                             <h5 class="card-title"><?php echo $p['name']; ?></h5>
-                            <!-- Format giá tiền có dấu phân cách hàng nghìn -->
                             <p class="card-text text-danger fw-bold fs-5">
                                 <?php echo number_format($p['price'], 0, ',', '.'); ?> VNĐ
                             </p>
@@ -161,7 +156,6 @@
                             </div>
                         </div>
 
-                        <!-- Thời gian liên hệ (Select) -->
                         <div class="mb-3">
                             <label class="form-label">Thời gian liên hệ:</label>
                             <select class="form-select">
@@ -170,13 +164,11 @@
                             </select>
                         </div>
 
-                        <!-- Nội dung yêu cầu (Textarea) -->
                         <div class="mb-3">
                             <label class="form-label">Nội dung yêu cầu:</label>
                             <textarea class="form-control" rows="4" placeholder="Nhập nội dung yêu cầu..."></textarea>
                         </div>
 
-                        <!-- Nút Submit & Reset -->
                         <div class="text-center">
                             <button type="submit" class="btn btn-primary me-2">Gửi yêu cầu</button>
                             <button type="reset" class="btn btn-secondary">Làm mới</button>
