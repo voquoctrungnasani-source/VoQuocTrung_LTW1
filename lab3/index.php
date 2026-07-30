@@ -49,10 +49,51 @@
             </div>
         </nav>
     </header>
+<?php
+// require "includes/header.php";
+require "functions/common.php";
 
+// Danh sách Laptop
+$products_C1 = [
+    ["id" => "LT001", "proname" => "Dell Inspiron 15", "quantity" => 10, "price" => 16500000, "image" => "dell.jpg"],
+    ["id" => "LT002", "proname" => "HP Pavilion 14", "quantity" => 8, "price" => 17200000, "image" => "hp.jpg"],
+    ["id" => "LT003", "proname" => "Asus Vivobook 15", "quantity" => 12, "price" => 14900000, "image" => "asus.jpg"],
+    ["id" => "LT004", "proname" => "Lenovo Ideapad 3", "quantity" => 15, "price" => 13500000, "image" => "lenovo.jpg"],
+    ["id" => "LT005", "proname" => "Acer Aspire 5", "quantity" => 7, "price" => 15800000, "image" => "acer.jpg"],
+    ["id" => "LT006", "proname" => "MacBook Air M1", "quantity" => 5, "price" => 18900000, "image" => "macbook.jpg"],
+    ["id" => "LT007", "proname" => "MSI Modern 14", "quantity" => 9, "price" => 12800000, "image" => "msi.jpg"],
+    ["id" => "LT008", "proname" => "Gigabyte G5 Gaming", "quantity" => 6, "price" => 19500000, "image" => "gigabyte.jpg"],
+    ["id" => "LT009", "proname" => "Asus TUF Gaming F15", "quantity" => 11, "price" => 21000000, "image" => "tuf.jpg"],
+    ["id" => "LT010", "proname" => "Dell Latitude 3520", "quantity" => 4, "price" => 16000000, "image" => "latitude.jpg"],
+];
+
+// Danh sách Phụ kiện
+$products_C2 = [
+    ["id" => "PK001", "proname" => "Chuột Logitech M331", "quantity" => 30, "price" => 320000, "image" => "m331.jpg"],
+    ["id" => "PK002", "proname" => "Bàn phím DareU EK87", "quantity" => 20, "price" => 690000, "image" => "ek87.jpg"],
+    ["id" => "PK003", "proname" => "Tai nghe Kingston HyperX", "quantity" => 15, "price" => 1250000, "image" => "hyperx.jpg"],
+    ["id" => "PK004", "proname" => "Lót chuột Razer Goliathus", "quantity" => 50, "price" => 150000, "image" => "razer.jpg"],
+    ["id" => "PK005", "proname" => "Webcam Logitech C920", "quantity" => 10, "price" => 1850000, "image" => "c920.jpg"],
+    ["id" => "PK006", "proname" => "Ổ cứng SSD Kingston 500GB", "quantity" => 25, "price" => 950000, "image" => "ssd.jpg"],
+    ["id" => "PK007", "proname" => "Thẻ nhớ Sandisk 64GB", "quantity" => 40, "price" => 220000, "image" => "sandisk.jpg"],
+    ["id" => "PK008", "proname" => "Đế tản nhiệt Cooler Master", "quantity" => 18, "price" => 450000, "image" => "coolermaster.jpg"],
+    ["id" => "PK009", "proname" => "Bàn phím cơ Akko 3087", "quantity" => 12, "price" => 1350000, "image" => "akko.jpg"],
+    ["id" => "PK010", "proname" => "Chuột Razer DeathAdder Essential", "quantity" => 22, "price" => 580000, "image" => "deathadder.jpg"],
+];
+?>
 
     <!-- ================= MAIN CONTENT ================= -->
     <main class="container my-5">
+
+    <!-- Bảng 1: Danh sách Laptop -->
+    <section class="mb-5">
+        <?php showProductTable($products_C1, "Danh sách Loại C1"); ?>
+    </section>
+
+    <!-- Bảng 2: Danh sách Phụ kiện -->
+    <section class="mb-5">
+        <?php showProductTable($products_C2, "Danh sách Loại C2"); ?>
+    </section>
         <!-- Đoạn 1 -->
         <div class="mb-5">
             <h2>Lorem ipsum dolor sit amet.</h2>
