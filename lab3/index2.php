@@ -25,7 +25,84 @@ $students = [
     new Student("SV019", "Lương Đức T", "Nam", 2004, 9.0, 8.5, 9.0),
     new Student("SV020", "Cao Cẩm U", "Nữ", 2005, 5.5, 6.5, 6.0)
 ];
+
+// ==========================================
+// 2. CÁC HÀM THỐNG KÊ (DASHBOARD FUNCTIONS)
+// ==========================================
+
+function countStudents($students) {
+    return count($students);
+}
+
+function countMaleStudents($students) {
+    $count = 0;
+    foreach ($students as $student) {
+        if ($student->gender === "Nam") $count++;
+    }
+    return $count;
+}
+
+function countFemaleStudents($students) {
+    $count = 0;
+    foreach ($students as $student) {
+        if ($student->gender === "Nữ") $count++;
+    }
+    return $count;
+}
+
+function countScholarshipStudents($students) {
+    $count = 0;
+    foreach ($students as $student) {
+        // Gọi lại phương thức getScholarship() của đối tượng
+        if (str_contains($student->getScholarship(), 'bg-success')) {
+            $count++;
+        }
+    }
+    return $count;
+}
+
+function countExcellentStudents($students) {
+    $count = 0;
+    foreach ($students as $student) {
+        // Gọi lại phương thức getRank() của đối tượng
+        if ($student->getRank() === "Xuất sắc") $count++;
+    }
+    return $count;
+}
+
+function getAverageScore($students) {
+    if (empty($students)) return 0;
+    $total = 0;
+    foreach ($students as $student) {
+        // Gọi lại phương thức getAverage() của đối tượng
+        $total += $student->getAverage();
+    }
+    return round($total / count($students), 2);
+}
+
+function getHighestAverage($students) {
+    if (empty($students)) return 0;
+    $max = 0;
+    foreach ($students as $student) {
+        $avg = $student->getAverage();
+        if ($avg > $max) $max = $avg;
+    }
+    return $max;
+}
+
+function getLowestAverage($students) {
+    if (empty($students)) return 0;
+    $min = $students[0]->getAverage();
+    foreach ($students as $student) {
+        $avg = $student->getAverage();
+        if ($avg < $min) $min = $avg;
+    }
+    return $min;
+}
 ?>
+
+
+
 
 <!-- main -->
 <main class="container my-5">
